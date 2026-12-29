@@ -1,40 +1,49 @@
-import { ABOUT_PARAGRAPH } from "../constants";
-import { FaGraduationCap } from "react-icons/fa";
-import AnimatedSection from "../components/AnimatedSection";
+import { ABOUT_PARAGRAPH, EDUCATION } from '../constants';
 
 const About = () => {
   return (
-    <AnimatedSection>
-      <div>
-        <h2 className="text-4xl sm:text-5xl font-bold text-center mb-12 text-blue-500">
-          About Me
-        </h2>
-        <div className="flex flex-col lg:flex-row items-start justify-center gap-12 lg:gap-16 max-w-5xl mx-auto px-4">
-          {/* Left Column - College Profile */}
-          <div className="lg:w-1/3 p-6 rounded-lg bg-light-background-alt dark:bg-dark-background-alt shadow-md">
-            <div className="flex items-center gap-4 mb-4">
-              <FaGraduationCap className="text-3xl text-light-accent dark:text-dark-accent" />
-              <h3 className="text-xl font-bold text-light-text dark:text-dark-text">Education</h3>
-            </div>
-            <h4 className="text-lg font-semibold text-light-text dark:text-dark-text">Shiv Nadar University, Chennai</h4>
-            <p className="text-light-text-alt dark:text-dark-text-alt mb-1">B.Tech in Computer Science (specialization in IoT)</p>
-            <p className="mt-4 text-sm text-light-text-alt dark:text-dark-text-alt">2023 - 2027</p>
-          </div>
+    <div>
+      <h2 className="section-heading text-2xl sm:text-3xl mb-8">About</h2>
 
-          {/* Right Column - Introduction */}
-          <div className="lg:w-2/3">
-            {ABOUT_PARAGRAPH.map((para, idx) => (
-              <p
-                key={idx}
-                className="text-lg leading-relaxed text-light-text-alt dark:text-dark-text-alt mb-4 last:mb-0"
-              >
-                {para}
-              </p>
-            ))}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-2 space-y-4">
+          {ABOUT_PARAGRAPH.map((para, idx) => (
+            <p
+              key={idx}
+              className="text-base leading-relaxed"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {para}
+            </p>
+          ))}
+        </div>
+
+        <div className="surface-card p-5">
+          <p className="text-xs font-medium uppercase tracking-wider text-light-text-alt dark:text-dark-text-alt mb-3">
+            Education
+          </p>
+          <h3 className="text-base font-semibold text-light-text dark:text-dark-text">
+            {EDUCATION.institution}
+          </h3>
+          <p className="text-sm text-light-text-alt dark:text-dark-text-alt mt-0.5">
+            {EDUCATION.location}
+          </p>
+          <p
+            className="text-sm mt-3 leading-relaxed"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            {EDUCATION.degree}
+          </p>
+          <div
+            className="mt-4 pt-3 flex items-center justify-between text-xs text-light-text-alt dark:text-dark-text-alt"
+            style={{ borderTop: '1px solid var(--border)' }}
+          >
+            <span>CGPA: {EDUCATION.cgpa}</span>
+            <span>{EDUCATION.duration}</span>
           </div>
         </div>
       </div>
-    </AnimatedSection>
+    </div>
   );
 };
 

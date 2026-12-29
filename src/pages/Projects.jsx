@@ -1,110 +1,107 @@
-import { PROJECTS } from "../constants";
-import AnimatedSection from "../components/AnimatedSection";
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { useTheme } from '../context/ThemeContext';
-
-const projectVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.5 }
-  }
-};
+import { PROJECTS } from '../constants';
+import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 
 const Projects = () => {
-  const { isDarkMode } = useTheme();
-  console.log('Projects rendering, isDarkMode:', isDarkMode); // Debug theme
-  console.log('PROJECTS:', PROJECTS); // Debug PROJECTS array
-
   return (
-    <AnimatedSection>
-      <div id="projects">
-        <h2 className="text-4xl sm:text-5xl font-bold text-center mb-12 text-blue-500">
-          My Projects
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-4">
-          {PROJECTS.length > 0 ? (
-            PROJECTS.map((project, index) => (
-              <motion.div
-                key={index}
-                className="mt-10 group flex flex-col rounded-lg bg-background dark:bg-dark-card/80 border border-light-border/20 dark:border-white/10 transition-all duration-300"
-                style={{
-                  boxShadow: isDarkMode
-                    ? '0 4px 20px rgba(255, 255, 255, 0.15)'
-                    : '0 2px 10px rgba(0, 0, 0, 0.15)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = isDarkMode
-                    ? '0 8px 30px rgba(255, 255, 255, 0.25)'
-                    : '0 4px 15px rgba(0, 0, 0, 0.2)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = isDarkMode
-                    ? '0 4px 20px rgba(255, 255, 255, 0.15)'
-                    : '0 2px 10px rgba(0, 0, 0, 0.15)';
-                }}
-                variants={projectVariants}
+    <div>
+      <h2 className="section-heading text-2xl sm:text-3xl mb-10">Projects</h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {PROJECTS.map((project, index) => (
+          <article
+            key={index}
+            className="surface-card overflow-hidden flex flex-col"
+          >
+            {project.image && (
+              <div
+                className="overflow-hidden"
+                style={{ borderBottom: '1px solid var(--border)' }}
               >
-                <div className="overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover transform transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-44 object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-300"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            <div className="p-6 flex flex-col flex-grow">
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <h3 className="text-base font-semibold text-light-text dark:text-dark-text leading-snug">
+                  {project.title}
+                </h3>
+                {project.category && (
+                  <span className="mono-pill px-2 py-0.5 text-[11px] font-medium rounded whitespace-nowrap shrink-0">
+                    {project.category}
+                  </span>
+                )}
+              </div>
+
+              <p
+                className="text-sm leading-relaxed mb-4"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {project.description}
+              </p>
+
+              {project.highlights && project.highlights.length > 0 && (
+                <ul className="list-disc pl-4 space-y-1.5 text-sm text-light-text-alt dark:text-dark-text-alt mb-5">
+                  {project.highlights.map((item, idx) => (
+                    <li key={idx} className="leading-relaxed">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-auto">
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="mono-pill px-2 py-0.5 text-[11px] font-medium rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold mb-2 text-light-text dark:text-dark-text">{project.title}</h3>
-                  <p className="text-light-text-alt dark:text-dark-text-alt mb-4 flex-grow">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-2 py-1 text-xs rounded-full bg-light-primary/10 text-light-primary dark:bg-dark-primary/20 dark:text-dark-primary"
+
+                {(project.link || project.github) && (
+                  <div
+                    className="flex items-center gap-5 pt-4"
+                    style={{ borderTop: '1px solid var(--border)' }}
+                  >
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text transition-colors"
                       >
-                        {tech}
-                      </span>
-                    ))}
+                        <FiGithub className="w-4 h-4" />
+                        <span>Source</span>
+                      </a>
+                    )}
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-sm text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text transition-colors"
+                      >
+                        <span>Live Demo</span>
+                        <FiArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
-                  {(project.link || project.github) && (
-                    <div className="mt-auto flex items-center gap-4 pt-4 border-t border-light-accent/20 dark:border-dark-accent/20">
-                      {project.link && (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-light-accent dark:text-dark-accent font-semibold hover:underline"
-                        >
-                          <FaExternalLinkAlt />
-                          <span>Live Demo</span>
-                        </a>
-                      )}
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-light-text-alt dark:text-dark-text-alt hover:text-light-accent dark:hover:text-dark-accent"
-                        >
-                          <FaGithub size={20} />
-                          <span>GitHub Link</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            ))
-          ) : (
-            <p className="text-center text-light-text-alt dark:text-dark-text-alt">
-              No projects available
-            </p>
-          )}
-        </div>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
-    </AnimatedSection>
+    </div>
   );
 };
 

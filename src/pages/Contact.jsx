@@ -1,88 +1,71 @@
-import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+import { FiMail, FiPhone, FiArrowUpRight } from 'react-icons/fi';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
-import AnimatedSection from '../components/AnimatedSection';
-import { motion } from 'framer-motion';
+import { CONTACT } from '../constants';
 
 const contactLinks = [
   {
     name: 'Email',
-    icon: <FaEnvelope className="text-3xl" />,
-    href: 'mailto:waybooster.pg@gmail.com',
-    ariaLabel: 'Send an email',
+    value: CONTACT.email,
+    icon: <FiMail className="w-4 h-4" />,
+    href: `mailto:${CONTACT.email}`,
+    external: false,
   },
   {
     name: 'LinkedIn',
-    icon: <FaLinkedin className="text-3xl" />,
-    href: 'http://www.linkedin.com/in/akash-m-50951828a',
-    ariaLabel: 'Connect on LinkedIn',
+    value: 'linkedin.com/in/akash-m-50951828a',
+    icon: <FaLinkedin className="w-4 h-4" />,
+    href: CONTACT.linkedin,
+    external: true,
   },
   {
     name: 'GitHub',
-    icon: <FaGithub className="text-3xl" />,
-    href: 'https://github.com/Akashpg-M',
-    ariaLabel: 'View GitHub profile',
+    value: 'github.com/Akashpg-M',
+    icon: <FaGithub className="w-4 h-4" />,
+    href: CONTACT.github,
+    external: true,
   },
   {
     name: 'LeetCode',
-    icon: <SiLeetcode className="text-3xl" />,
-    href: 'https://leetcode.com/u/MAkash_2023/',
-    ariaLabel: 'Check LeetCode profile',
+    value: 'leetcode.com/u/MAkash_2023',
+    icon: <SiLeetcode className="w-4 h-4" />,
+    href: CONTACT.leetcode,
+    external: true,
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { 
-      delay: i * 0.1,
-      duration: 0.5
-    }
-  })
-};
-
 export default function Contact() {
   return (
-    <AnimatedSection>
-      <div id="contact">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-center mb-12 text-blue-500">
-            Get In Touch
-          </h2>
-          <p className="text-lg text-light-text-alt dark:text-dark-text-alt mb-12">
-            I'm open to discussing new projects, creative ideas, or opportunities. Feel free to reach out!
-          </p>
-        </div>
+    <div className="max-w-2xl">
+      <h2 className="section-heading text-2xl sm:text-3xl mb-4">Contact</h2>
+      <p
+        className="text-base leading-relaxed mb-8"
+        style={{ color: 'var(--text-secondary)' }}
+      >
+        I&apos;m open to discussing software engineering roles, AI/systems projects, and research collaborations. Feel free to reach out directly.
+      </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto mb-16">
-          {contactLinks.map((link, index) => (
-            <motion.a
-              key={index}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.ariaLabel}
-              className="flex flex-col items-center justify-center p-6 rounded-lg 
-                          bg-light-background-alt dark:bg-dark-background-alt 
-                          shadow-md hover:shadow-lg 
-                          text-light-text-alt dark:text-dark-text-alt 
-                          hover:text-light-accent dark:hover:text-dark-accent 
-                          transition-all duration-300"
-              custom={index}
-              initial="hidden"
-              animate="visible"
-              variants={cardVariants}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            >
-              {link.icon}
-              <span className="mt-2 text-sm font-medium">{link.name}</span>
-            </motion.a>
-          ))}
-        </div>
+      <div className="surface-card divide-y" style={{ borderColor: 'var(--border)' }}>
+        {contactLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors duration-150 hover:bg-light-background-alt dark:hover:bg-dark-background-alt first:rounded-t-lg last:rounded-b-lg"
+            style={{ borderColor: 'var(--border)' }}
+          >
+            <div className="flex items-center gap-3 text-light-text dark:text-dark-text font-medium min-w-[110px]">
+              <span className="text-light-text-alt dark:text-dark-text-alt">{link.icon}</span>
+              <span>{link.name}</span>
+            </div>
+            <div className="flex items-center gap-2 text-light-text-alt dark:text-dark-text-alt truncate">
+              <span className="truncate">{link.value}</span>
+              <FiArrowUpRight className="w-4 h-4 shrink-0" />
+            </div>
+          </a>
+        ))}
       </div>
-    </AnimatedSection>
+    </div>
   );
 }
-
-

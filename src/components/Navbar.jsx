@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa';
+import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
 
 const sections = [
-  { id: 'home', name: 'Home' },
   { id: 'about', name: 'About' },
+  { id: 'experience', name: 'Experience' },
   { id: 'technologies', name: 'Skills' },
   { id: 'projects', name: 'Projects' },
   { id: 'certificates', name: 'Certificates' },
@@ -13,25 +13,21 @@ const sections = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('');
 
-  const themeContext = useTheme?.();
-  const { isDarkMode, toggleTheme } = themeContext || {
-    isDarkMode: false,
-    toggleTheme: () => {},
-  };
+  const { isDarkMode, toggleTheme } = useTheme();
 
   const handleThemeToggle = useCallback(() => {
-    try {
-      toggleTheme();
-    } catch (error) {
-      console.error('Theme toggle error:', error);
-    }
+    toggleTheme();
   }, [toggleTheme]);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPos = window.scrollY + 120;
+      if (scrollPos < 260) {
+        setActiveSection('');
+        return;
+      }
       for (const section of sections) {
         const el = document.getElementById(section.id);
         if (el) {
@@ -57,85 +53,89 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 shadow-md transition-colors bg-[var(--light-background)] dark:bg-[var(--dark-background)]">
-      <div className="container mx-auto px-4 flex justify-between items-center py-3">
-        {/* Logo */}
+    <header
+      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-colors duration-200"
+      style={{
+        backgroundColor: isDarkMode ? 'rgba(17, 17, 19, 0.85)' : 'rgba(250, 250, 250, 0.85)',
+        borderBottom: '1px solid var(--border)',
+      }}
+    >
+      <nav className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <button
           onClick={() => scrollToSection('home')}
-          className="text-light-textl font-bold text-light-textight-text dark:text-dark-text"
+          className="text-sm font-semibold tracking-tight text-light-text dark:text-dark-text hover:opacity-75 transition-opacity cursor-pointer"
         >
           Akash M
         </button>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-4">
-          {sections.map(({ id, name }) => (
-            <button
-              key={id}
-              onClick={() => scrollToSection(id)}
-              className={`relative text-sm font-medium px-3 py-2 transition-colors group
-                ${
-                  activeSection === id
-                    ? 'text-blue-700 dark:text-blue-400 font-semibold'
-                    : 'text-[var(--light-text-light-textlt)] dark:text-[var(--dark-text-light-textlt)] hover:text-blue-700 dark:hover:text-blue-400'
+        <div className="hidden md:flex items-center gap-1">
+          {sections.map(({ id, name }) => {
+            const isActive = activeSection === id;
+            return (
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className={`px-3 py-1.5 rounded-md text-sm transition-colors duration-150 cursor-pointer ${
+                  isActive
+                    ? 'font-medium text-light-text dark:text-dark-text bg-light-background-alt dark:bg-dark-background-alt'
+                    : 'text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text'
                 }`}
-            >
-              {name}
-              <span
-                className={`absolute left-0 -bottom-1 h-[2px] w-full bg-blue-600 dark:bg-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left
-                  ${activeSection === id ? 'scale-x-100' : ''}`}
-              />
-            </button>
-          ))}
+              >
+                {name}
+              </button>
+            );
+          })}
 
-          {/* Theme Toggle */}
+          <div className="w-px h-4 mx-2" style={{ backgroundColor: 'var(--border)' }} />
+
           <button
             onClick={handleThemeToggle}
-            className="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-600"
-            aria-label="Toggle theme"
+            className="p-2 rounded-md text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text hover:bg-light-background-alt dark:hover:bg-dark-background-alt transition-colors duration-150 cursor-pointer"
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDarkMode ? 'Light mode' : 'Dark mode'}
           >
-            {isDarkMode ? (
-              <FaSun className="w-5 h-5 text-yellow-400 hover:text-yellow-300" />
-            ) : (
-              <FaMoon className="w-5 h-5 text-light-text hover:text-light-textray-900" />
-            )}
+            {isDarkMode ? <FiSun className="w-4 h-4" /> : <FiMoon className="w-4 h-4" />}
           </button>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center gap-4">
+        {/* Mobile Controls */}
+        <div className="md:hidden flex items-center gap-1">
           <button
             onClick={handleThemeToggle}
-            className="p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-600"
-            aria-label="Toggle theme"
+            className="p-2 rounded-md text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text transition-colors"
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {isDarkMode ? (
-              <FaSun className="w-5 h-5 text-yellow-400 hover:text-yellow-300"/>
-            ) : (
-              <FaMoon className="w-5 h-5 text-light-text hover:text-light-textray-900"/>
-            )}
+            {isDarkMode ? <FiSun className="w-4 h-4" /> : <FiMoon className="w-4 h-4" />}
           </button>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="text-light-text dark:dark:text-dark-text"
+            aria-label="Toggle navigation menu"
+            className="p-2 rounded-md text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text transition-colors"
           >
-            {isOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
+            {isOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
+      </nav>
 
       {/* Mobile Dropdown */}
       {isOpen && (
-        <div className="md:hidden px-4 pb-4 space-y-2">
+        <div
+          className="md:hidden px-5 pb-4 pt-2 space-y-1"
+          style={{
+            backgroundColor: 'var(--bg)',
+            borderTop: '1px solid var(--border)',
+          }}
+        >
           {sections.map(({ id, name }) => (
             <button
               key={id}
               onClick={() => scrollToSection(id)}
-              className={`block w-full text-light-texteft px-4 py-2 rounded-md font-medium ${
+              className={`block w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
                 activeSection === id
-                  ? 'bg-blue-100 dark:bg-blue-800/30 text-blue-700 dark:text-blue-300'
-                  : 'text-light-text dark:text-[var(--dark-text-light-textlt)] hover:bg-blue-50 dark:hover:bg-blue-900/20'
+                  ? 'font-medium text-light-text dark:text-dark-text bg-light-background-alt dark:bg-dark-background-alt'
+                  : 'text-light-text-alt dark:text-dark-text-alt hover:text-light-text dark:hover:text-dark-text'
               }`}
             >
               {name}
@@ -143,10 +143,8 @@ const Navbar = () => {
           ))}
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
 export default Navbar;
-
-
