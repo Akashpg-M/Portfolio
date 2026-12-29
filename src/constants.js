@@ -11,13 +11,11 @@ import NPTEL_LLM from "./assets/certificates/NPTEL_LLM.pdf";
 import JDBC from "./assets/certificates/JDBC.pdf";
 import GERMAN_LANGUAGE from "./assets/certificates/GERMAN_LANGUAGE.pdf";
 
-export const HERO_CONTENT = `Building distributed systems, event-driven platforms, AI/RAG pipelines, and full-stack applications.`;
-
+export const HERO_CONTENT = `I enjoy exploring how software works under the hood, keeping up with the latest in tech, and getting hands-on with new tools and ideas that spark's me up.`;
 export const EDUCATION = {
   institution: "Shiv Nadar University",
   location: "Chennai, India",
   degree: "B.Tech Computer Science and Engineering (IoT)",
-  cgpa: "8.81 / 10",
   duration: "2023 – 2027",
 };
 

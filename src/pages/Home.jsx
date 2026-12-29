@@ -27,9 +27,6 @@ const Home = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
       >
-        <p className="text-sm font-medium text-light-text-alt dark:text-dark-text-alt mb-4">
-          {EDUCATION.location}
-        </p>
 
         <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight text-light-text dark:text-dark-text">
           Akash M
@@ -43,7 +40,7 @@ const Home = () => {
           className="mt-6 text-base sm:text-lg leading-relaxed"
           style={{ color: 'var(--text-secondary)' }}
         >
-          {HERO_CONTENT} Currently pursuing B.Tech CSE (IoT) at {EDUCATION.institution} and working as a Machine Learning Intern at Hypertangent Technologies.
+          {HERO_CONTENT}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
