@@ -11,13 +11,11 @@ import NPTEL_LLM from "./assets/certificates/NPTEL_LLM.pdf";
 import JDBC from "./assets/certificates/JDBC.pdf";
 import GERMAN_LANGUAGE from "./assets/certificates/GERMAN_LANGUAGE.pdf";
 
-export const HERO_CONTENT = `Building distributed systems, event-driven platforms, AI/RAG pipelines, and full-stack applications.`;
-
+export const HERO_CONTENT = `I enjoy exploring how software works under the hood, keeping up with the latest in tech, and getting hands-on with new tools and ideas that spark's me up.`;
 export const EDUCATION = {
   institution: "Shiv Nadar University",
   location: "Chennai, India",
   degree: "B.Tech Computer Science and Engineering (IoT)",
-  cgpa: "8.81 / 10",
   duration: "2023 – 2027",
 };
 
@@ -85,6 +83,20 @@ export const PROJECTS = [
     github: "https://github.com/Akashpg-M/Polaris",
   },
   {
+    title: "Fault-Tolerant Distributed Key-Value Store",
+    featured: true,
+    category: "Distributed Systems",
+    description:
+      "A Go-based distributed systems framework with gRPC-based Raft consensus for fault-tolerant coordination across nodes.",
+    highlights: [
+      "Implemented a Go-based distributed systems framework with gRPC-based Raft consensus for fault-tolerant coordination across nodes.",
+      "Developed an adapter-based Write-Ahead Log (WAL) for persistent state management and recovery.",
+      "Built a strongly consistent distributed key-value store with distributed locking and asynchronous Chandy-Lamport global snapshots.",
+    ],
+    technologies: ["Go", "gRPC", "Raft", "WAL", "Distributed Locking"],
+    github: "https://github.com/Akashpg-M/Distributed_Systems"
+  },
+  {
     title: "ArchSync – Architecture to Code Platform",
     featured: true,
     category: "AI Engineering",
@@ -112,19 +124,6 @@ export const PROJECTS = [
     ],
     technologies: ["Python", "FastAPI", "Qdrant", "PostgreSQL", "Redis", "AWS"],
     github: "https://github.com/Akashpg-M/RAG-System",
-  },
-  {
-    title: "Fault-Tolerant Distributed Key-Value Store",
-    featured: true,
-    category: "Distributed Systems",
-    description:
-      "A Go-based distributed systems framework with gRPC-based Raft consensus for fault-tolerant coordination across nodes.",
-    highlights: [
-      "Implemented a Go-based distributed systems framework with gRPC-based Raft consensus for fault-tolerant coordination across nodes.",
-      "Developed an adapter-based Write-Ahead Log (WAL) for persistent state management and recovery.",
-      "Built a strongly consistent distributed key-value store with distributed locking and asynchronous Chandy-Lamport global snapshots.",
-    ],
-    technologies: ["Go", "gRPC", "Raft", "WAL", "Distributed Locking"],
   },
   {
     title: "Developer Hub",

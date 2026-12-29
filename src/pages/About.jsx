@@ -38,7 +38,6 @@ const About = () => {
             className="mt-4 pt-3 flex items-center justify-between text-xs text-light-text-alt dark:text-dark-text-alt"
             style={{ borderTop: '1px solid var(--border)' }}
           >
-            <span>CGPA: {EDUCATION.cgpa}</span>
             <span>{EDUCATION.duration}</span>
           </div>
         </div>
